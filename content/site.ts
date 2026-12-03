@@ -38,6 +38,8 @@ export type GalleryItem =
 export type SoliEvent = {
   /** Format AAAA-MM-JJ */
   date: string;
+  /** Texte affiché à la place de la date, ex. « Prochainement » (la date sert toujours au tri) */
+  dateLabel?: string;
   /** Format HH:MM, optionnel */
   time?: string;
   /** "public" : ouvert à tous — "private" : prestation privée */
@@ -88,25 +90,26 @@ export const site = {
   ],
 
   groupPhoto: {
-    src: "/images/groupe.jpg",
+    src: "/images/groupe-2026-11.jpg",
     alt: "Les six chanteurs et la pianiste de l'ensemble Soli7, réunis et souriants",
   } as Photo | undefined,
 
   members: [
     { name: "Stéphanie Chenot", role: "Soprano" },
     { name: "Isabelle Nel", role: "Soprano" },
-    { name: "Alexandra", role: "Mezzo-soprano" },
-    { name: "Caroline", role: "Mezzo-soprano" },
+    { name: "Alexandra Boutrolle", role: "Mezzo-soprano" },
+    { name: "Caroline Dessaint", role: "Mezzo-soprano" },
     { name: "Didier Mauger", role: "Ténor" },
-    { name: "Antoine", role: "Basse" },
-    { name: "Marie-Marguerite", role: "Clavier" },
+    { name: "Antoine Payen De La Garanderie", role: "Basse" },
+    { name: "Marie-Marguerite Nifle", role: "Clavier" },
   ] satisfies Member[],
 
   events: [
     {
       date: "2026-12-20",
+      dateLabel: "Prochainement",
       access: "private",
-      context: "Concert de Noël",
+      context: "Concert",
       venue: "EHPAD Le Grand Clos",
       city: "Le Plessis-Bouchard",
       thumbnail: {
@@ -118,16 +121,42 @@ export const site = {
     },
     {
       date: "2026-11-28",
+      time: "15:00",
       access: "private",
       context: "Concert vocal — Musique sacrée, opéra, mélodie",
       venue: "Fondation d'Aligre et Marie-Thérèse, Ancienne Abbaye de Josaphat",
       city: "Lèves",
       works: [],
+      composers: [
+        "Bach",
+        "Chausson",
+        "Duruflé",
+        "Fauré",
+        "Haendel",
+        "Haydn",
+        "Pärt",
+        "Poulenc",
+        "Puccini",
+        "Rutter",
+        "Whitacre",
+      ],
       thumbnail: {
         src: "/images/evenements/2026-11-28-leves/chapelle-josaphat.jpg",
         alt: "La chapelle de l'Ancienne Abbaye de Josaphat à Lèves",
         focus: "63% center",
       },
+      gallery: [
+        {
+          type: "photo",
+          src: "/images/evenements/2026-11-28-leves/selfie-ensemble.jpg",
+          alt: "Selfie de l'ensemble Soli7, tout sourire, après le concert",
+        },
+        {
+          type: "photo",
+          src: "/images/evenements/2026-11-28-leves/ensemble-chapelle.jpg",
+          alt: "Les sept membres de Soli7 réunis devant le chœur de la chapelle",
+        },
+      ],
     },
     {
       date: "2026-03-22",

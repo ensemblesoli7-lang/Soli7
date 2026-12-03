@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/evenements/[slug]
   if (!event) return {};
   return {
     title: [event.context, event.city, site.name].filter(Boolean).join(" — "),
-    description: `${site.name}, ${formatEventDate(event.date)}${event.city ? ` à ${event.city}` : ""}.`,
+    description: `${site.name}, ${event.dateLabel?.toLowerCase() ?? formatEventDate(event.date)}${event.city ? ` à ${event.city}` : ""}.`,
   };
 }
 
