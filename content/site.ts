@@ -28,6 +28,10 @@ export type Photo = {
   alt: string;
   /** Point de cadrage quand l'image est recadrée, ex. "30% center" (centré par défaut) */
   focus?: string;
+  /** Crédit listé sur la page « Crédits photos », ex. « Binche, CC BY-SA 3.0, via Wikimedia Commons » */
+  credit?: string;
+  /** Lien du crédit (page de la photo ou de la licence) */
+  creditUrl?: string;
 };
 
 /** Photo ou courte vidéo (MP4, quelques Mo maximum) d'un événement */
@@ -185,9 +189,12 @@ export const site = {
       ],
       note: "Entrée libre",
       thumbnail: {
-        src: "/images/evenements/2026-03-22-chatillon/eglise.jpg",
+        src: "/images/evenements/2026-03-22-chatillon/eglise-place.jpg",
         alt: "L'église Saint-Philippe-Saint-Jacques de Châtillon",
         focus: "center 25%",
+        credit: "Binche, CC BY-SA 3.0, via Wikimedia Commons",
+        creditUrl:
+          "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint-Philippe-et-Saint-Jacques_-_Ch%C3%A2tillon_-_Haut-de-Seine_%E2%80%93_France_%E2%80%93_M%C3%A9rim%C3%A9e_PA00088090_(12).jpg",
       },
       gallery: [
         {

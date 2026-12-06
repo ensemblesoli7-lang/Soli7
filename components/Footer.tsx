@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/content/site";
 
 export function Footer() {
@@ -25,6 +26,11 @@ export function Footer() {
               </a>
             </li>
           ))}
+          <li>
+            <Link href="/credits" className="hover:text-gold">
+              Crédits photos
+            </Link>
+          </li>
         </ul>
       </div>
     </footer>

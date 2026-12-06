@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
+import { SoliWordmark } from "./SoliWordmark";
 
 export const navLinks = [
   { href: "/#ensemble", label: "L'ensemble" },
@@ -14,25 +14,8 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gold/30 bg-ivory/90 backdrop-blur">
       <div className="mx-auto flex h-[72px] max-w-5xl items-center justify-between px-4 sm:px-6">
-        <Link
-          href="/"
-          aria-label={`Ensemble ${site.name}`}
-          className="flex items-start pt-2 font-serif tracking-wide"
-        >
-          {/* « Ensemble » et « oli » : même taille et même décalage → même ligne de base */}
-          <span className="mr-4 mt-[5px] text-[1.6rem] leading-none">Ensemble</span>
-          {/* « Soli7 » façon logo : clé de sol et 7 repris du logo, « oli » au milieu de la clé */}
-          <span className="flex items-start" aria-hidden="true">
-            <Image src="/images/logo-cle-s.png" alt="" width={210} height={598} className="h-11 w-auto" />
-            <span className="mt-[5px] text-[1.6rem] italic leading-none">oli</span>
-            <Image
-              src="/images/logo-sept.png"
-              alt=""
-              width={233}
-              height={568}
-              className="ml-0.5 -mt-2 h-[42px] w-auto"
-            />
-          </span>
+        <Link href="/" aria-label={`Ensemble ${site.name}`} className="pt-2">
+          <SoliWordmark prefix="Ensemble" />
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden md:block">

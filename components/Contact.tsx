@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import { Section } from "./Section";
+import { SoliWordmark } from "./SoliWordmark";
 
 export function Contact() {
   const mailto = `mailto:${site.email}?subject=${encodeURIComponent("Contact Soli7")}`;
@@ -13,9 +14,10 @@ export function Contact() {
         </p>
         <a
           href={mailto}
-          className="mt-10 inline-block border border-gold px-8 py-3 tracking-wide text-ivory transition-colors hover:bg-gold hover:text-ink"
+          aria-label={`Écrire à ${site.name}`}
+          className="group mt-10 inline-block border border-gold px-8 pb-3 pt-4 text-ivory transition-colors hover:bg-gold hover:text-ink"
         >
-          Écrire à Soli7
+          <SoliWordmark prefix="Écrire à" light />
         </a>
         <p className="mt-4 text-sm text-ivory/60">{site.email}</p>
       </div>
