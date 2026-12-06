@@ -41,56 +41,53 @@ export default async function EventPage({ params }: PageProps<"/evenements/[slug
           ← Tous les événements
         </Link>
 
-        <div className={`mt-8 grid gap-10 ${event.poster ? "md:grid-cols-[2fr_3fr]" : ""}`}>
-          {event.poster && (
+        <div className="mt-8">
+          <EventHeading event={event} titleAs="h1" />
+          <EventProgramme event={event} />
+          {event.access === "public" && event.ticketUrl && !isPastEvent(event) && (
             <a
-              href={event.poster.src}
+              href={event.ticketUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative block aspect-[1/1.414] bg-cream"
+              className="btn-primary mt-8"
             >
-              <Image
-                src={event.poster.src}
-                alt={event.poster.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 400px, (min-width: 768px) 40vw, 100vw"
-                className="object-contain"
-              />
+              Réserver
             </a>
           )}
-
-          <div>
-            <EventHeading event={event} titleAs="h1" />
-            <EventProgramme event={event} />
-            {event.access === "public" && event.ticketUrl && !isPastEvent(event) && (
-              <a
-                href={event.ticketUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary mt-8"
-              >
-                Réserver
-              </a>
-            )}
-          </div>
         </div>
 
         <section className="mt-16">
           <h2 className="font-serif text-3xl italic text-burgundy">En images</h2>
           <div className="mt-2 h-px w-16 bg-gold" aria-hidden="true" />
 
-          {gallery.length > 0 ? (
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+          {event.poster || gallery.length > 0 ? (
+            // Affiche et photos sur une même rangée, toutes à la même hauteur
+            <ul className="mt-8 flex flex-wrap gap-4">
+              {event.poster && (
+                <li className="relative aspect-[1/1.414] h-56 max-w-full shrink-0 overflow-hidden bg-cream sm:h-64">
+                  <a href={event.poster.src} target="_blank" rel="noopener noreferrer">
+                    <Image
+                      src={event.poster.src}
+                      alt={event.poster.alt}
+                      fill
+                      sizes="200px"
+                      className="object-contain transition-transform duration-300 hover:scale-105"
+                    />
+                  </a>
+                </li>
+              )}
               {gallery.map((item) => (
-                <li key={item.src} className="relative aspect-[3/2] overflow-hidden bg-cream">
+                <li
+                  key={item.src}
+                  className="relative aspect-[3/2] h-56 max-w-full shrink-0 overflow-hidden bg-cream sm:h-64"
+                >
                   {item.type === "photo" ? (
                     <a href={item.src} target="_blank" rel="noopener noreferrer">
                       <Image
                         src={item.src}
                         alt={item.alt}
                         fill
-                        sizes="(min-width: 1024px) 500px, (min-width: 640px) 50vw, 100vw"
+                        sizes="400px"
                         className="object-cover transition-transform duration-300 hover:scale-105"
                       />
                     </a>

@@ -1,13 +1,21 @@
+import Image from "next/image";
 import { site } from "@/content/site";
 
 export function Hero() {
   return (
-    <section className="flex min-h-svh items-center justify-center px-4 pt-16 text-center sm:px-6">
+    <section className="flex min-h-svh items-center justify-center px-4 pt-[72px] text-center sm:px-6">
       <div className="max-w-3xl">
-        <p className="eyebrow">{site.tagline}</p>
-        <h1 className="mt-6 font-serif text-7xl font-medium leading-none sm:text-9xl">
-          {site.name}
-        </h1>
+        <p className="eyebrow text-sm sm:text-base">{site.tagline}</p>
+        {/* Le logo tient lieu de titre ; le h1 reste pour le référencement et les lecteurs d'écran */}
+        <h1 className="sr-only">{site.name}</h1>
+        <Image
+          src="/images/logo-soli7.png"
+          alt=""
+          width={800}
+          height={816}
+          priority
+          className="mx-auto mt-6 w-72 sm:w-96"
+        />
         <div className="mx-auto my-8 h-px w-24 bg-gold" aria-hidden="true" />
         <p className="mx-auto max-w-xl text-lg leading-relaxed text-ink/75">
           {site.description}

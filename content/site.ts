@@ -82,7 +82,7 @@ export const site = {
   tagline: "Ensemble vocal lyrique",
   description:
     "Soli7 réunit six voix lyriques accompagnées d'une pianiste, autour d'un répertoire allant de l'opéra à la mélodie, de l'air sacré au contemporain.",
-  email: "ensemble.soli7@gmail.com",
+  email: "contact@ensemble-soli7.fr",
 
   about: [
     "Soli7 est un ensemble de six chanteurs lyriques et d'une pianiste, né de l'envie de partager le plaisir de chanter.",
@@ -90,7 +90,7 @@ export const site = {
   ],
 
   groupPhoto: {
-    src: "/images/groupe-2026-11.jpg",
+    src: "/images/groupe-2026-11-v2.jpg",
     alt: "Les six chanteurs et la pianiste de l'ensemble Soli7, réunis et souriants",
   } as Photo | undefined,
 
@@ -145,15 +145,19 @@ export const site = {
         alt: "La chapelle de l'Ancienne Abbaye de Josaphat à Lèves",
         focus: "63% center",
       },
+      poster: {
+        src: "/images/evenements/2026-11-28-leves/affiche.jpg",
+        alt: "Affiche du concert de musique sacrée de Soli7, samedi 28 novembre 2026 à 15h, chapelle de la Fondation d'Aligre à Lèves : compositeurs au programme et artistes",
+      },
       gallery: [
         {
           type: "photo",
-          src: "/images/evenements/2026-11-28-leves/selfie-ensemble.jpg",
+          src: "/images/evenements/2026-11-28-leves/selfie-ensemble-v2.jpg",
           alt: "Selfie de l'ensemble Soli7, tout sourire, après le concert",
         },
         {
           type: "photo",
-          src: "/images/evenements/2026-11-28-leves/ensemble-chapelle.jpg",
+          src: "/images/evenements/2026-11-28-leves/ensemble-chapelle-v2.jpg",
           alt: "Les sept membres de Soli7 réunis devant le chœur de la chapelle",
         },
       ],

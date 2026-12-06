@@ -22,7 +22,7 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: 4.5rem;
 }
 
 @layer components {
